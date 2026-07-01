@@ -1,36 +1,39 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { lazy, Suspense, useRef } from 'react';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { site } from '@/data/site';
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 
-const aboutImg =
-  'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80';
+// Code-split the 3D reveal so it never blocks first paint.
+const FoodBoxScene = lazy(() => import('@/components/three/FoodBoxScene'));
 
 export function About() {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
   // Mouse/scroll parallax on the imagery.
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
+  // Fires once as the section scrolls into view — the cue for the chef to lift the lid.
+  const opened = useInView(ref, { once: true, margin: '-15% 0px -15% 0px' });
 
   return (
     <section id="about" className="relative py-24 md:py-32">
       <div className="container-luxe">
         <div className="grid items-center gap-14 lg:grid-cols-2">
-          {/* Imagery with parallax + owner card */}
+          {/* 3D reveal: the chef lifts the crate lid and the ingredients spring out */}
           <div ref={ref} className="relative">
-            <div className="overflow-hidden rounded-luxe">
-              <motion.img
-                src={aboutImg}
-                alt="Chef plating a royal Hyderabadi biryani"
-                style={{ y }}
-                loading="lazy"
-                className="h-[460px] w-full scale-110 object-cover md:h-[560px]"
-              />
-            </div>
+            <motion.div
+              style={{ y }}
+              className="relative h-[460px] w-full overflow-hidden rounded-luxe bg-ink md:h-[560px]"
+            >
+              <Suspense fallback={<div className="h-full w-full bg-gradient-to-b from-charcoal to-ink" />}>
+                <FoodBoxScene opened={opened} reducedMotion={reduce} />
+              </Suspense>
+            </motion.div>
 
             {/* Floating owner card */}
             <Reveal delay={0.2}>
