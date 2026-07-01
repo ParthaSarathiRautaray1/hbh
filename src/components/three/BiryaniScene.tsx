@@ -24,6 +24,12 @@ function CameraRig() {
 interface BiryaniSceneProps {
   /** Disable the heavier passes for reduced-motion / low-power. */
   reducedMotion?: boolean;
+  /**
+   * When false, the render loop is halted (`frameloop="never"`) so the scene
+   * stops consuming GPU/CPU once the hero scrolls out of view — this keeps the
+   * rest of the page scrolling smoothly.
+   */
+  active?: boolean;
 }
 
 /**
@@ -31,13 +37,14 @@ interface BiryaniSceneProps {
  * rising steam, drifting golden spice motes, cinematic lighting, and a
  * procedural (asset-free) environment map for realistic metal reflections.
  */
-export function BiryaniScene({ reducedMotion = false }: BiryaniSceneProps) {
+export function BiryaniScene({ reducedMotion = false, active = true }: BiryaniSceneProps) {
   return (
     <Canvas
       camera={{ position: [0, 0.4, 6.2], fov: 42 }}
       dpr={[1, 1.8]}
+      frameloop={active ? 'always' : 'never'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      className="!absolute inset-0"
+      className="absolute! inset-0"
     >
       <color attach="background" args={['#0a0a0a']} />
       <fog attach="fog" args={['#0a0a0a', 7, 14]} />

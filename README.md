@@ -24,7 +24,7 @@ deployable on Vercel's free tier.**
 
 React 19 · Vite 6 · TypeScript · Tailwind CSS v4 · Framer Motion · GSAP +
 ScrollTrigger · React Three Fiber · Three.js · @react-three/drei · Lenis ·
-Swiper · React Hook Form · Zod · React Helmet Async · React Icons · EmailJS.
+Swiper · React Hook Form · Zod · React Helmet Async · React Icons · Web3Forms.
 
 ## 🚀 Getting Started
 
@@ -35,25 +35,23 @@ npm run build      # type-check + production build → dist/
 npm run preview    # preview the production build locally
 ```
 
-## ✉️ Contact Form (EmailJS — free)
+## ✉️ Contact Form (Web3Forms — free)
 
-The form sends email straight to the owner's inbox with no backend:
+The form sends email straight to the owner's inbox with no backend and no
+account/dashboard required:
 
-1. Create a free account at [emailjs.com](https://www.emailjs.com).
-2. Add an **Email Service** and an **Email Template**. In the template body use
-   the variables `{{from_name}}`, `{{from_email}}`, `{{phone}}`, `{{message}}`,
-   and set **To Email** to the owner's address.
+1. Go to [web3forms.com](https://web3forms.com) and enter the **owner's email**
+   in the "Create your Access Key" box. That inbox receives every submission.
+2. They email you an **Access Key** instantly.
 3. Copy `.env.example` → `.env` and fill in:
 
    ```env
-   VITE_EMAILJS_SERVICE_ID=...
-   VITE_EMAILJS_TEMPLATE_ID=...
-   VITE_EMAILJS_PUBLIC_KEY=...
+   VITE_WEB3FORMS_ACCESS_KEY=...
    ```
 
-   These keys are public by design and safe to ship. Until they're set, the form
-   validates and shows a friendly "not configured yet" message instead of
-   silently failing.
+   The key is public by design and safe to ship. Free tier: 250 submissions/
+   month, unlimited forms. Until it's set, the form validates and shows a
+   friendly "not configured yet" message instead of silently failing.
 
 ## 🛠️ Customizing Content
 
@@ -75,7 +73,7 @@ Swap the Unsplash placeholder image URLs for your own photos (drop them in
 1. Push this repo to GitHub.
 2. Import it in Vercel — framework **Vite** is auto-detected (`vercel.json`
    included).
-3. Add the three `VITE_EMAILJS_*` variables under **Project → Settings →
+3. Add the `VITE_WEB3FORMS_ACCESS_KEY` variable under **Project → Settings →
    Environment Variables**.
 4. Deploy. Done. ✅
 

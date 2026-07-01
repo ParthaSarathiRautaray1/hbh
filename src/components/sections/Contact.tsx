@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import emailjs from '@emailjs/browser';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
-import { emailjsConfig, isEmailjsConfigured } from '@/lib/emailjs';
+import { web3formsConfig, isContactConfigured } from '@/lib/web3forms';
 import { site } from '@/data/site';
 
 // --- Validation schema -----------------------------------------------------
@@ -39,26 +38,40 @@ export function Contact() {
   const onSubmit = async (data: ContactForm) => {
     setStatus('sending');
 
-    // Guard: if EmailJS isn't configured yet, don't pretend it sent.
-    if (!isEmailjsConfigured) {
+    // Guard: if the access key isn't configured yet, don't pretend it sent.
+    if (!isContactConfigured) {
       console.warn(
-        'EmailJS is not configured. Set VITE_EMAILJS_* environment variables. See .env.example.'
+        'Web3Forms is not configured. Set VITE_WEB3FORMS_ACCESS_KEY. See .env.example.'
       );
       setStatus('error');
       return;
     }
 
     try {
-      await emailjs.send(
-        emailjsConfig.serviceId,
-        emailjsConfig.templateId,
-        { ...data, to_name: site.name },
-        { publicKey: emailjsConfig.publicKey }
-      );
-      setStatus('success');
-      reset();
+      const res = await fetch(web3formsConfig.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3formsConfig.accessKey,
+          subject: `New Enquiry from ${data.from_name} — ${site.name}`,
+          from_name: site.name,
+          // Field names Web3Forms recognises for the email body.
+          name: data.from_name,
+          email: data.from_email,
+          phone: data.phone,
+          message: data.message,
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStatus('success');
+        reset();
+      } else {
+        console.error('Web3Forms error:', json);
+        setStatus('error');
+      }
     } catch (err) {
-      console.error('EmailJS send failed:', err);
+      console.error('Contact form submit failed:', err);
       setStatus('error');
     }
   };
@@ -218,9 +231,9 @@ export function Contact() {
                       className="flex items-center gap-2 text-sm text-spice"
                     >
                       <FiAlertCircle />
-                      {isEmailjsConfigured
+                      {isContactConfigured
                         ? 'Something went wrong. Please try again or call us directly.'
-                        : 'Email is not configured yet. Add your EmailJS keys (see .env.example).'}
+                        : 'The form is not configured yet. Add your Web3Forms access key (see .env.example).'}
                     </motion.p>
                   )}
                 </AnimatePresence>

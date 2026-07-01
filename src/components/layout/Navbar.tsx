@@ -34,7 +34,7 @@ export function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled ? 'glass py-3 shadow-lg shadow-black/30' : 'bg-transparent py-5'
+          scrolled ? 'glass-blur py-3 shadow-lg shadow-black/30' : 'bg-transparent py-5'
         }`}
       >
         <nav className="container-luxe flex items-center justify-between" aria-label="Primary">

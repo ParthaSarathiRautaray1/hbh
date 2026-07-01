@@ -88,17 +88,32 @@
    Reusable component utilities
    --------------------------------------------------------------------------- */
 @layer components {
+  /* NOTE: `backdrop-filter: blur()` is extremely expensive to repaint on every
+     scroll frame. Over our near-solid dark background it's also visually
+     negligible, so the default glass utilities are "flat" (no blur) for
+     buttery scrolling. Use the `-blur` variants ONLY for the handful of
+     elements that sit over the live 3D hero, where the blur is actually seen. */
   .glass {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .glass-gold {
-    background: rgba(212, 175, 55, 0.06);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(212, 175, 55, 0.07);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+  }
+
+  .glass-blur {
+    background: rgba(18, 18, 18, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-gold-blur {
+    background: rgba(212, 175, 55, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(212, 175, 55, 0.22);
   }
 

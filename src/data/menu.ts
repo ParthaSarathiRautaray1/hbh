@@ -10,8 +10,10 @@ export const menuCategories: MenuCategory[] = [
   'Beverages',
 ];
 
-const img = (id: string, q = 80) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=${q}`;
+// Width defaults to 460 — right-sized for the menu thumbnails. Larger sections
+// (signature cards, today's special) pass an explicit wider value.
+const img = (id: string, w = 460, q = 80) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=${q}`;
 
 export const menu: MenuItem[] = [
   // --- Biryani -------------------------------------------------------------
@@ -209,7 +211,7 @@ export const signatureDishes: SignatureDish[] = [
     tagline: 'The crown jewel',
     description:
       'Our signature — fall-off-the-bone mutton and saffron rice sealed in a handi and dum-cooked over glowing embers for three hours.',
-    image: img('photo-1563379091339-03b21ab4a4f8', 85),
+    image: img('photo-1563379091339-03b21ab4a4f8', 880, 85),
     price: 420,
   },
   {
@@ -218,7 +220,7 @@ export const signatureDishes: SignatureDish[] = [
     tagline: 'Smoke & silk',
     description:
       'Cream-marinated chicken kebabs, charred in the tandoor until they melt the moment they touch your tongue.',
-    image: img('photo-1599487488170-d11ec9c172f0', 85),
+    image: img('photo-1599487488170-d11ec9c172f0', 880, 85),
     price: 320,
   },
   {
@@ -227,7 +229,7 @@ export const signatureDishes: SignatureDish[] = [
     tagline: 'A festival in a bowl',
     description:
       'A centuries-old recipe of slow-pounded meat, wheat, and lentils — rich, warming, and unforgettable.',
-    image: img('photo-1546833999-b9f581a1996d', 85),
+    image: img('photo-1546833999-b9f581a1996d', 880, 85),
     price: 360,
   },
 ];
@@ -239,6 +241,6 @@ export const todaysSpecial = {
     'A regal feast for one — mutton dum biryani, murgh malai kebab, mirchi ka salan, double ka meetha, and Irani chai. Available today only.',
   originalPrice: 720,
   price: 549,
-  image: img('photo-1601050690597-df0568f70950', 85),
+  image: img('photo-1601050690597-df0568f70950', 900, 85),
   available: 'Today, 12 PM – 4 PM',
 };

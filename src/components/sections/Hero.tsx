@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowDown } from 'react-icons/fi';
 import { MagneticButton } from '@/components/ui/MagneticButton';
@@ -19,13 +19,28 @@ const fadeUp = {
 
 export function Hero() {
   const reduce = usePrefersReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(true);
+
+  // Only run the WebGL render loop while the hero is on screen — freeing the
+  // GPU/main thread (and eliminating scroll jank) once the user scrolls past.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '100px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="home" className="relative h-screen min-h-[640px] w-full overflow-hidden">
+    <section ref={sectionRef} id="home" className="relative h-screen min-h-[640px] w-full overflow-hidden">
       {/* WebGL background */}
       <div className="absolute inset-0">
         <Suspense fallback={<div className="h-full w-full bg-ink" />}>
-          <BiryaniScene reducedMotion={reduce} />
+          <BiryaniScene reducedMotion={reduce} active={inView} />
         </Suspense>
       </div>
 
@@ -40,7 +55,7 @@ export function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="mb-5 inline-flex w-fit items-center gap-2 rounded-full glass-gold px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold"
+          className="mb-5 inline-flex w-fit items-center gap-2 rounded-full glass-gold-blur px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold"
         >
           ★ {site.tagline}
         </motion.span>
