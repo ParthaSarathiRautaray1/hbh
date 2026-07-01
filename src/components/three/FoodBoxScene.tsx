@@ -1,4 +1,4 @@
-import { Suspense, useRef, type MutableRefObject } from 'react';
+import { Suspense, useEffect, useRef, type MutableRefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, AdaptiveDpr } from '@react-three/drei';
 import * as THREE from 'three';
@@ -6,12 +6,38 @@ import { FoodBox } from './FoodBox';
 import { Ingredients } from './Ingredients';
 import { Particles } from './Particles';
 
-/** Camera rig that eases toward the pointer for a subtle parallax feel. */
-function CameraRig() {
-  const { camera, pointer } = useThree();
+// Half-extents (world units) the scene content needs visible around the
+// look-at point, so the crate + scattered ingredients never clip off-frame.
+const SCENE_HALF_WIDTH = 1.9;
+const SCENE_HALF_HEIGHT = 1.5;
+const MIN_DISTANCE = 5.5;
+
+/**
+ * Camera rig that keeps the crate fully framed at any container aspect
+ * ratio (phone portrait through ultrawide desktop) by pulling the camera
+ * back just enough to fit the scene's width/height, then adds a subtle
+ * pointer-parallax ease on top for non-reduced-motion visitors.
+ */
+function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
+  const { camera, pointer, size } = useThree();
   const target = useRef(new THREE.Vector3());
+  const baseDistance = useRef(6.5);
+
+  useEffect(() => {
+    const perspective = camera as THREE.PerspectiveCamera;
+    const aspect = size.width / size.height;
+    const vFov = THREE.MathUtils.degToRad(perspective.fov);
+    const distForHeight = SCENE_HALF_HEIGHT / Math.tan(vFov / 2);
+    const distForWidth = SCENE_HALF_WIDTH / (Math.tan(vFov / 2) * aspect);
+    baseDistance.current = Math.max(distForHeight, distForWidth, MIN_DISTANCE);
+    camera.position.set(0, 0.5, baseDistance.current);
+    camera.lookAt(0, 0.1, 0);
+    perspective.updateProjectionMatrix();
+  }, [size, camera]);
+
   useFrame(() => {
-    target.current.set(pointer.x * 0.6, 0.5 + pointer.y * 0.3, 6.5);
+    if (reducedMotion) return;
+    target.current.set(pointer.x * 0.6, 0.5 + pointer.y * 0.3, baseDistance.current);
     camera.position.lerp(target.current, 0.04);
     camera.lookAt(0, 0.1, 0);
   });
@@ -79,7 +105,7 @@ export function FoodBoxScene({ opened, reducedMotion = false }: FoodBoxSceneProp
         </Environment>
       </Suspense>
 
-      {!reducedMotion && <CameraRig />}
+      <CameraRig reducedMotion={reducedMotion} />
       <AdaptiveDpr pixelated />
     </Canvas>
   );
