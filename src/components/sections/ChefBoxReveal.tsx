@@ -48,10 +48,12 @@ const containerVariants: Variants = {
 };
 
 const lidVariants: Variants = {
-  hidden: { rotateX: 0, y: 0 },
+  hidden: { rotateX: 0 },
   visible: {
-    rotateX: -118,
-    y: -6,
+    // Hinged at its bottom edge (see transformOrigin), the lid stands up and
+    // leans back ~58° — so the printed "HBH" face stays turned toward the
+    // viewer and clearly readable instead of foreshortening into a flat strip.
+    rotateX: -58,
     transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   },
 };
@@ -113,16 +115,25 @@ export function ChefBoxReveal() {
       >
         {/* ---- The box ---- */}
         <div className="relative" style={{ transformStyle: 'preserve-3d' }}>
-          {/* Lid (hinged at its back edge) */}
-          <motion.div
-            variants={lidVariants}
-            style={{ transformOrigin: 'center top', transformStyle: 'preserve-3d' }}
-            className="absolute -top-6 left-1/2 h-14 w-40 -translate-x-1/2 rounded-t-xl border border-gold/40 bg-gradient-to-b from-coal to-charcoal shadow-lg"
+          {/* Lid. Centring lives on this static wrapper so Framer's animated
+              transform (which it writes to `transform`) doesn't clobber it. */}
+          <div
+            className="absolute -top-16 left-1/2 -translate-x-1/2"
+            style={{ transformStyle: 'preserve-3d' }}
           >
-            <span className="absolute inset-x-0 top-2 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-gold/80">
-              HBH
-            </span>
-          </motion.div>
+            {/* Hinged at the bottom edge (where it meets the box), so it opens
+                upward and back like a real box lid. */}
+            <motion.div
+              variants={lidVariants}
+              style={{ transformOrigin: 'center bottom', transformStyle: 'preserve-3d' }}
+              className="flex h-16 w-44 flex-col items-center justify-center gap-1.5 rounded-xl border border-gold/40 bg-gradient-to-b from-coal to-charcoal shadow-lg"
+            >
+              <span className="text-base font-bold uppercase tracking-[0.4em] text-gold">
+                HBH
+              </span>
+              <span className="h-px w-12 bg-gold/40" />
+            </motion.div>
+          </div>
 
           {/* Box body */}
           <div className="relative grid h-28 w-40 place-items-center overflow-hidden rounded-xl border border-gold/40 bg-gradient-to-br from-charcoal to-ink shadow-2xl">
@@ -171,8 +182,8 @@ export function ChefBoxReveal() {
         ))}
       </motion.div>
 
-      {/* Owner / chef chip */}
-      <div className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full glass px-4 py-2">
+      {/* Owner / chef chip — sits below the dishes so nothing overlaps it. */}
+      <div className="absolute -bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 rounded-full glass px-4 py-2">
         <img
           src={site.owner.avatar}
           alt={site.owner.name}
