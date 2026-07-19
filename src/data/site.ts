@@ -5,9 +5,9 @@ import type { NavLink, Feature } from '@/types';
  * Replace these placeholder values with the real restaurant details.
  */
 export const site = {
-  name: 'Hyderabadi Biryani House',
-  shortName: 'HBH',
-  tagline: 'The Royal Taste of Hyderabad',
+  name: "Vicky's Restaurant",
+  shortName: 'VR',
+  tagline: 'The Royal Taste of Odisha',
   description:
     'Authentic dum-cooked Hyderabadi biryani, succulent kebabs, and royal Nizami cuisine served in an immersive fine-dining setting.',
   url: 'https://hyderabadi-biryani-house.vercel.app',
@@ -19,16 +19,16 @@ export const site = {
   email: 'hello@biryanihouse.example',
 
   address: {
-    line1: '12-3-456, Royal Plaza',
-    line2: 'Banjara Hills, Road No. 12',
-    city: 'Hyderabad',
-    state: 'Telangana',
-    zip: '500034',
+    line1: 'Plot 95, Khata 41',
+    line2: 'Ramchandra Bazar, Jatni',
+    city: 'Bhubaneshwar',
+    state: 'Odisha',
+    zip: '752050',
     country: 'India',
   },
 
   // Used for the embedded Google Map (place query). No API key required.
-  mapQuery: 'Banjara Hills, Hyderabad, Telangana',
+  mapQuery: 'Ramchandra Bazar, Jatni, Bhubaneshwar, Odisha',
 
   hours: [
     { day: 'Monday – Thursday', time: '12:00 PM – 11:00 PM' },

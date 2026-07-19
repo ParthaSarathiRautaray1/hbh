@@ -13,7 +13,7 @@ export function SignatureDishes() {
         <SectionHeading
           eyebrow="Signature Dishes"
           title="The Dishes We're Famous For"
-          description="Hand-picked favourites that define the Hyderabadi Biryani House experience."
+          description="Hand-picked favourites that define the Vicky&rsquo;s Restaurant experience."
         />
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">

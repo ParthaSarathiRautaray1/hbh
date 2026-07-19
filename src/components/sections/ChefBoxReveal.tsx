@@ -129,7 +129,7 @@ export function ChefBoxReveal() {
               className="flex h-16 w-44 flex-col items-center justify-center gap-1.5 rounded-xl border border-gold/40 bg-gradient-to-b from-coal to-charcoal shadow-lg"
             >
               <span className="text-base font-bold uppercase tracking-[0.4em] text-gold">
-                HBH
+                VICKY
               </span>
               <span className="h-px w-12 bg-gold/40" />
             </motion.div>

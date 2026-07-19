@@ -24,7 +24,7 @@ export function About() {
               <Reveal>
                 <p>
                   It began in 1994 with a single coal-fired handi and a recipe handed down from the
-                  royal kitchens of the Nizams. Three decades later, Hyderabadi Biryani House remains
+                  royal kitchens of the Nizams. Three decades later, Vicky&rsquo;s Restaurant remains
                   devoted to one belief: that great biryani cannot be rushed.
                 </p>
               </Reveal>
