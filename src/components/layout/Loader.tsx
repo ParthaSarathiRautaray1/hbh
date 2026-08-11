@@ -43,7 +43,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
               {site.tagline}
             </span>
             <h1 className="text-4xl text-cream md:text-6xl">
-              Vicky&rsquo;s <span className="text-gradient-gold">Restaurant</span>
+              Hyderabadi <span className="text-gradient-gold">Biryani</span> House
             </h1>
 
             <div className="mt-4 h-px w-56 overflow-hidden bg-white/10">

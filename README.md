@@ -1,4 +1,4 @@
-# Vicky's Restaurant 🍛
+# Hyderabadi Biryani House 🍛
 
 An award-quality, fully responsive single-page website for a premium restaurant —
 dark luxury theme, gold accents, glassmorphism, a cinematic WebGL hero, and

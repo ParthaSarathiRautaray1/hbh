@@ -65,7 +65,7 @@ export function Hero() {
             The Royal Taste
           </motion.span>
           <motion.span custom={2} variants={fadeUp} initial="hidden" animate="visible" className="block">
-            of <span className="text-gradient-gold">Odisha</span>
+            of <span className="text-gradient-gold">Hyderabad</span>
           </motion.span>
         </h1>
 

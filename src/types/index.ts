@@ -1,4 +1,4 @@
-/** Shared domain types for the Vicky's Restaurant site. */
+/** Shared domain types for the Hyderabadi Biryani House site. */
 
 export type MenuCategory =
   | 'Biryani'

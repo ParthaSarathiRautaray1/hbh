@@ -17,7 +17,7 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <h3 className="font-display text-3xl text-cream">
-              Vicky&rsquo;s <span className="text-gradient-gold">Restaurant</span>
+              Hyderabadi <span className="text-gradient-gold">Biryani</span> House
             </h3>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{site.description}</p>
             <div className="mt-6 flex gap-3">

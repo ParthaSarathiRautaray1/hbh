@@ -12,7 +12,7 @@ export function Location() {
   )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
   const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    "Hi! I'd like to reserve a table at Vicky's Restaurant."
+    "Hi! I'd like to reserve a table at Hyderabadi Biryani House."
   )}`;
 
   return (

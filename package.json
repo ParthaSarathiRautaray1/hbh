@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Premium single-page website for Vicky's Restaurant",
+  "description": "Premium single-page website for Hyderabadi Biryani House",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
