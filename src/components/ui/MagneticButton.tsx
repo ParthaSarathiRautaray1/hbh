@@ -12,6 +12,8 @@ interface MagneticButtonProps {
   type?: 'button' | 'submit';
   disabled?: boolean;
   ariaLabel?: string;
+  /** Set to `_blank` for links that leave the site (e.g. WhatsApp). */
+  target?: '_blank';
 }
 
 const variants: Record<Variant, string> = {
@@ -35,6 +37,7 @@ export function MagneticButton({
   type = 'button',
   disabled,
   ariaLabel,
+  target,
 }: MagneticButtonProps) {
   const { ref, onMouseMove, onMouseLeave } = useMagnetic<HTMLSpanElement>({ strength: 0.35 });
 
@@ -54,7 +57,13 @@ export function MagneticButton({
 
   if (href) {
     return (
-      <a href={href} aria-label={ariaLabel} className={`${base} ${variants[variant]} ${className}`}>
+      <a
+        href={href}
+        target={target}
+        rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+        aria-label={ariaLabel}
+        className={`${base} ${variants[variant]} ${className}`}
+      >
         {inner}
       </a>
     );

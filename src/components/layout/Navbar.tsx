@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenuAlt4, HiX } from 'react-icons/hi';
+import { FaWhatsapp } from 'react-icons/fa';
 import { navLinks, site } from '@/data/site';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+import { whatsappHref, whatsappMessages } from '@/lib/whatsapp';
 
 /**
  * Sticky navbar that turns into a frosted-glass bar after scrolling, with a
@@ -60,7 +62,17 @@ export function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-3 lg:flex">
+            <a
+              href={whatsappHref(whatsappMessages.order)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Order on WhatsApp"
+              title="Order on WhatsApp"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#25D366]/40 text-[#25D366] transition-colors hover:bg-[rgba(37,211,102,0.12)]"
+            >
+              <FaWhatsapp size={20} />
+            </a>
             <MagneticButton href="#contact" variant="primary">
               Reserve a Table
             </MagneticButton>
@@ -104,10 +116,20 @@ export function Navbar() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
+              className="flex flex-col items-center gap-4"
             >
               <MagneticButton href="#contact" variant="primary">
                 Reserve a Table
               </MagneticButton>
+              <a
+                href={whatsappHref(whatsappMessages.order)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-[#25D366]"
+              >
+                <FaWhatsapp size={18} /> Order on WhatsApp
+              </a>
             </motion.div>
           </motion.div>
         )}

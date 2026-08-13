@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowDown } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { site } from '@/data/site';
+import { whatsappHref, whatsappMessages } from '@/lib/whatsapp';
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 
 // The 3D scene is heavy — code-split it so the rest of the page paints first.
@@ -90,8 +92,13 @@ export function Hero() {
           <MagneticButton href="#menu" variant="primary">
             Explore Menu
           </MagneticButton>
-          <MagneticButton href="#contact" variant="ghost">
-            Contact Us
+          <MagneticButton
+            href={whatsappHref(whatsappMessages.order)}
+            target="_blank"
+            variant="ghost"
+            className="!text-[#25D366] !border-[#25D366]/40 hover:!bg-[rgba(37,211,102,0.12)]"
+          >
+            <FaWhatsapp size={18} /> Order on WhatsApp
           </MagneticButton>
         </motion.div>
       </div>

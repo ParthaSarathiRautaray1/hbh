@@ -4,6 +4,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { site } from '@/data/site';
+import { whatsappHref, whatsappMessages } from '@/lib/whatsapp';
 
 export function Location() {
   // Keyless Google Maps embed — uses the public maps endpoint (free, no API key).
@@ -11,9 +12,6 @@ export function Location() {
     site.mapQuery
   )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
-  const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    "Hi! I'd like to reserve a table at Hyderabadi Biryani House."
-  )}`;
 
   return (
     <section id="location" className="relative py-24 md:py-32">
@@ -76,7 +74,12 @@ export function Location() {
                 <MagneticButton href={site.phoneHref} variant="ghost" className="!px-6">
                   <FiPhone /> Call Us
                 </MagneticButton>
-                <MagneticButton href={whatsappHref} variant="primary" className="!px-6">
+                <MagneticButton
+                  href={whatsappHref(whatsappMessages.reserve)}
+                  target="_blank"
+                  variant="primary"
+                  className="!px-6"
+                >
                   <FaWhatsapp size={18} /> WhatsApp
                 </MagneticButton>
               </div>
