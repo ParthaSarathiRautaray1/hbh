@@ -27,7 +27,13 @@ function tableUrl(base: string, table: string) {
  * uploaded anywhere.
  */
 export default function QrPage() {
-  const [base, setBase] = useState<string>(site.url);
+  // Prefer the address the owner is actually looking at — if they open `/qr`
+  // on the live site, the codes point at the live site whatever `site.url`
+  // says. Falls back to the configured URL on localhost / plain HTTP.
+  const [base, setBase] = useState<string>(() => {
+    const origin = window.location.origin;
+    return /^https:\/\//i.test(origin) ? origin : site.url;
+  });
   const [tables, setTables] = useState(12);
   const [includeTakeaway, setIncludeTakeaway] = useState(true);
   const [cards, setCards] = useState<Card[]>([]);
