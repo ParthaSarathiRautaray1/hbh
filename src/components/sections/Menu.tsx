@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, LayoutGroup } from 'framer-motion';
 import { FaLeaf, FaPepperHot } from 'react-icons/fa';
+import { FiShoppingBag } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { menu, menuCategories } from '@/data/menu';
 import type { MenuCategory } from '@/types';
@@ -35,6 +37,17 @@ export function Menu() {
           title="A Royal Feast Awaits"
           description="Explore our full spread — filter by category to find your next favourite."
         />
+
+        {/* Dining in? The same menu, orderable — this is where the table QR
+            codes land. */}
+        <div className="mt-8 flex justify-center">
+          <Link
+            to="/scan"
+            className="inline-flex items-center gap-2 rounded-full glass-gold px-6 py-3 text-sm font-semibold uppercase tracking-wide text-gold transition-colors hover:bg-[rgba(212,175,55,0.12)]"
+          >
+            <FiShoppingBag size={16} /> Scan table QR to order
+          </Link>
+        </div>
 
         {/* Filter chips */}
         <div className="mt-12 flex flex-wrap justify-center gap-3" role="tablist" aria-label="Menu categories">

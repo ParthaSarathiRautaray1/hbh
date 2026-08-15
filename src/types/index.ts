@@ -22,6 +22,18 @@ export interface MenuItem {
   spiceLevel?: 0 | 1 | 2 | 3;
 }
 
+/** One line of the in-restaurant order cart. */
+export interface CartLine {
+  item: MenuItem;
+  qty: number;
+}
+
+export interface OrderTotals {
+  subtotal: number;
+  gst: number;
+  total: number;
+}
+
 export interface SignatureDish {
   id: string;
   name: string;

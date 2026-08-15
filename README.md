@@ -77,6 +77,32 @@ Swap the Unsplash placeholder image URLs for your own photos (drop them in
    Environment Variables**.
 4. Deploy. Done. ✅
 
+## 📱 Table ordering (QR menu)
+
+Guests scan a QR sticker on the table, browse the live menu, build an order,
+and send it to the restaurant's WhatsApp. There is **no backend** — the order
+travels as a formatted WhatsApp message to `site.whatsapp`.
+
+- Route: `/order?table=<number>` (the number is optional — without it the order
+  is marked *Takeaway*).
+- `/scan` opens an in-app QR scanner for guests already browsing the site: it
+  reads the table sticker and forwards to `/order?table=<n>`. It uses the
+  native `BarcodeDetector` where available and lazy-loads `jsqr` (~47 KB gz)
+  only as a fallback. **Camera access needs HTTPS** — it works on the deployed
+  site and on `localhost`, but not over a plain-HTTP LAN address, where the
+  page falls back to manual table entry.
+- **`/qr` generates the stickers.** Open it, set the website address and how
+  many tables, and print — 4 cards per A4 page with cut guides, one QR per
+  table plus an optional takeaway code. Codes are generated in the browser;
+  nothing is uploaded. The route is intentionally unlinked from the site.
+- Each sticker encodes only a URL (`https://<your-domain>/order?table=7`), so
+  menu and price changes never require reprinting. Only a domain change does.
+- The cart lives in `localStorage`, so a refresh or app-switch keeps the order.
+- GST rate and currency live in `site.order` in `src/data/site.ts`.
+
+**Limitation:** the app cannot verify payment (that needs a server). The bill
+shown is an estimate; guests pay at the counter and staff confirm the order.
+
 ## 📁 Structure
 
 ```
@@ -85,12 +111,14 @@ src/
 │   ├── layout/      Loader, Navbar, Footer
 │   ├── sections/    Hero, About, Menu, Gallery, Contact, … (one per section)
 │   ├── three/       BiryaniScene, Handi, Steam, Particles (WebGL)
+│   ├── order/       QtyStepper, CartBar, CartSheet (table ordering)
 │   ├── ui/          MagneticButton, AnimatedText, SectionHeading, Counter, …
 │   └── Seo.tsx
 ├── data/            site, menu, content (all editable placeholder data)
-├── hooks/           useMediaQuery, useMagnetic
-├── lib/             emailjs config
-├── providers/       SmoothScroll (Lenis + GSAP)
+├── hooks/           useMediaQuery, useMagnetic, useQrScanner
+├── lib/             web3forms config, whatsapp links, order totals, QR parsing
+├── pages/           OrderPage (/order), ScanPage (/scan), QrPage (/qr)
+├── providers/       SmoothScroll (Lenis + GSAP), CartProvider (cart state)
 └── types/           shared TypeScript types
 ```
 

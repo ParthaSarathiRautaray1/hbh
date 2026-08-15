@@ -15,7 +15,7 @@ export const site = {
   // --- Contact -------------------------------------------------------------
   phone: '+91 98765 43210',
   phoneHref: 'tel:+919876543210',
-  whatsapp: '919876543210', // digits only, country code first
+  whatsapp: '919078859867', // digits only, country code first
   email: 'hello@biryanihouse.example',
 
   address: {
@@ -25,6 +25,15 @@ export const site = {
     state: 'Telangana',
     zip: '500034',
     country: 'India',
+  },
+
+  // --- In-restaurant ordering ----------------------------------------------
+  // Table QR codes point at `<url>/order?table=<n>`; the order is sent to the
+  // WhatsApp number above, so no backend is involved.
+  order: {
+    currency: '₹',
+    /** GST on restaurant food service in India (5%, no input tax credit). */
+    gstRate: 0.05,
   },
 
   // Used for the embedded Google Map (place query). No API key required.

@@ -151,6 +151,33 @@
   border-radius: 9999px;
 }
 
+/* ---------------------------------------------------------------------------
+   Print — used by the /qr sticker sheet. Everything else on the site is
+   screen-only, so these rules are scoped to the printable cards.
+   --------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+
+  .qr-card {
+    /* Four cards per A4 page, each with a cutting guide. */
+    height: 128mm;
+    justify-content: center;
+    border: 1px dashed #999 !important;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 /* Subtle film-grain / noise texture overlay used by the page wrapper */
 .noise-overlay::before {
   content: '';
