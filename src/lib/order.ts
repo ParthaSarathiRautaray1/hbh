@@ -1,5 +1,6 @@
 import { site } from '@/data/site';
 import type { CartLine, OrderTotals } from '@/types';
+import type { TableSource } from '@/providers/CartProvider';
 
 const { currency, gstRate } = site.order;
 
@@ -23,11 +24,17 @@ export function formatOrderMessage(
   lines: CartLine[],
   table: string,
   note: string,
-  totals: OrderTotals
+  totals: OrderTotals,
+  tableSource: TableSource = 'manual'
 ) {
-  const heading = table.trim()
-    ? `*New order — Table ${table.trim()}*`
-    : '*New order — Takeaway*';
+  const trimmed = table.trim();
+  const heading = trimmed ? `*New order — Table ${trimmed}*` : '*New order — Takeaway*';
+
+  // The table number is guest-supplied and unverifiable without a backend, so
+  // the ticket states how it got there — staff can glance at the table before
+  // sending food out.
+  const provenance =
+    trimmed && tableSource === 'manual' ? '_(table number typed by guest, not scanned)_' : '';
 
   const items = lines
     .map((l) => `${l.qty} × ${l.item.name} — ${money(l.item.price * l.qty)}`)
@@ -39,7 +46,16 @@ export function formatOrderMessage(
     `*Total: ${money(totals.total)}*`,
   ].join('\n');
 
-  return [heading, '', items, '', summary, note.trim() ? `\nNote: ${note.trim()}` : '']
+  return [
+    heading,
+    provenance,
+    '',
+    items,
+    '',
+    summary,
+    note.trim() ? `\nNote: ${note.trim()}` : '',
+  ]
+    .filter((part, i) => part !== '' || i > 1)
     .join('\n')
     .trim();
 }

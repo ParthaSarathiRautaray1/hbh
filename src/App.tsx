@@ -6,6 +6,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { WhatsAppFab } from '@/components/ui/WhatsAppFab';
+import { ScanFab } from '@/components/order/ScanFab';
 
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
@@ -48,6 +49,7 @@ export default function App() {
 
         <Footer />
         <WhatsAppFab />
+        <ScanFab />
       </SmoothScroll>
 
       {/* Skip link target announced once the loader clears (a11y nicety). */}

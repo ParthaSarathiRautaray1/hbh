@@ -12,9 +12,14 @@ import type { CartLine } from '@/types';
 
 const STORAGE_KEY = 'hbh:order:v1';
 
+/** Where the table number came from — recorded on the order ticket so staff
+ *  can tell a scanned table from one a guest typed in. */
+export type TableSource = 'scanned' | 'manual';
+
 interface PersistedCart {
   qty: Record<string, number>;
   table: string;
+  tableSource: TableSource;
 }
 
 interface CartValue {
@@ -26,7 +31,8 @@ interface CartValue {
   remove: (id: string) => void;
   clear: () => void;
   table: string;
-  setTable: (table: string) => void;
+  tableSource: TableSource;
+  setTable: (table: string, source?: TableSource) => void;
 }
 
 const CartContext = createContext<CartValue | null>(null);
@@ -34,12 +40,16 @@ const CartContext = createContext<CartValue | null>(null);
 function readStored(): PersistedCart {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { qty: {}, table: '' };
+    if (!raw) return { qty: {}, table: '', tableSource: 'manual' };
     const parsed = JSON.parse(raw) as Partial<PersistedCart>;
-    return { qty: parsed.qty ?? {}, table: parsed.table ?? '' };
+    return {
+      qty: parsed.qty ?? {},
+      table: parsed.table ?? '',
+      tableSource: parsed.tableSource === 'scanned' ? 'scanned' : 'manual',
+    };
   } catch {
     // Private-mode or corrupted storage — start empty rather than crash.
-    return { qty: {}, table: '' };
+    return { qty: {}, table: '', tableSource: 'manual' };
   }
 }
 
@@ -50,15 +60,25 @@ function readStored(): PersistedCart {
  */
 export function CartProvider({ children }: { children: ReactNode }) {
   const [qty, setQtyMap] = useState<Record<string, number>>(() => readStored().qty);
-  const [table, setTable] = useState(() => readStored().table);
+  const [{ table, tableSource }, setTableState] = useState(() => {
+    const stored = readStored();
+    return { table: stored.table, tableSource: stored.tableSource };
+  });
+
+  const setTable = useCallback((next: string, source: TableSource = 'manual') => {
+    setTableState({ table: next, tableSource: source });
+  }, []);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ qty, table } satisfies PersistedCart));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ qty, table, tableSource } satisfies PersistedCart)
+      );
     } catch {
       // Storage full or blocked — the cart still works for this session.
     }
-  }, [qty, table]);
+  }, [qty, table, tableSource]);
 
   const setQty = useCallback((id: string, next: number) => {
     setQtyMap((prev) => {
@@ -107,9 +127,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
       table,
+      tableSource,
       setTable,
     }),
-    [lines, qty, setQty, add, remove, clear, table]
+    [lines, qty, setQty, add, remove, clear, table, tableSource, setTable]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

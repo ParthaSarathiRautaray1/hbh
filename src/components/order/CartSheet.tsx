@@ -18,7 +18,7 @@ interface CartSheetProps {
  * hand the ticket to the restaurant over WhatsApp.
  */
 export function CartSheet({ open, onClose }: CartSheetProps) {
-  const { lines, table, setTable, clear, count } = useCart();
+  const { lines, table, tableSource, setTable, clear, count } = useCart();
   const [note, setNote] = useState('');
   const [sent, setSent] = useState(false);
   const totals = computeTotals(lines);
@@ -43,7 +43,7 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
     if (open && count === 0) onClose();
   }, [open, count, onClose]);
 
-  const href = whatsappHref(formatOrderMessage(lines, table, note, totals));
+  const href = whatsappHref(formatOrderMessage(lines, table, note, totals, tableSource));
 
   return (
     <AnimatePresence>
@@ -106,7 +106,7 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
                   <span className="text-xs uppercase tracking-wide text-muted">Table number</span>
                   <input
                     value={table}
-                    onChange={(e) => setTable(e.target.value)}
+                    onChange={(e) => setTable(e.target.value, 'manual')}
                     inputMode="numeric"
                     placeholder="e.g. 7 — leave blank for takeaway"
                     className="mt-1.5 w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/60 focus:border-gold focus:outline-none"

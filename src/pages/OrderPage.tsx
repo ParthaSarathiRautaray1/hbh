@@ -29,10 +29,12 @@ export default function OrderPage() {
   const [sheetOpen, setSheetOpen] = useState(false);
 
   // The table number comes from the QR code; remember it for the session.
+  // `entry=manual` marks a number the guest typed on the scan page instead.
   const tableParam = params.get('table');
+  const entry = params.get('entry');
   useEffect(() => {
-    if (tableParam) setTable(tableParam);
-  }, [tableParam, setTable]);
+    if (tableParam) setTable(tableParam, entry === 'manual' ? 'manual' : 'scanned');
+  }, [tableParam, entry, setTable]);
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
